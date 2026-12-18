@@ -116,9 +116,6 @@ public partial class BasicCalcViewModel : ObservableObject
     [RelayCommand]
     private void Negate()
     {
-        if (Input.Contains("-"))
-            return;
-
         if (_switchToNewExpression is true)
         {
             Input = "-";
@@ -126,9 +123,16 @@ public partial class BasicCalcViewModel : ObservableObject
             return;
         }
 
-        Input = "-" + Input;
+        if (string.IsNullOrEmpty(Input))
+        {
+            Input = "-";
+            return;
+        }
 
-        _switchToNewExpression = false;
+        if (Input.StartsWith("-"))
+            Input = Input.Substring(1);
+        else
+            Input = "-" + Input;
     }
 
     [RelayCommand]
